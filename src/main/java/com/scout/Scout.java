@@ -1,9 +1,14 @@
 package com.scout;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.scout.fetch.AmazonFetcher;
+import com.scout.fetch.AshbyFetcher;
+import com.scout.fetch.GoogleFetcher;
 import com.scout.fetch.GreenhouseFetcher;
 import com.scout.fetch.JobFetcher;
 import com.scout.fetch.LeverFetcher;
+import com.scout.fetch.MicrosoftFetcher;
+import com.scout.fetch.SalesforceFetcher;
 import com.scout.filter.HardFilter;
 import com.scout.model.Job;
 import com.scout.output.DigestWriter;
@@ -20,7 +25,9 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public final class Scout {
@@ -30,7 +37,8 @@ public final class Scout {
     private static final Path DIGEST = Path.of("data", "daily_matches.md");
     private static final String DRY_RUN_BOARD = "cloudflare";
 
-    private record Companies(List<String> greenhouse, List<String> lever) {
+    private record Companies(List<String> greenhouse, List<String> lever, List<String> ashby,
+                             List<String> careerSites) {
     }
 
     private record Board(String provider, String token, JobFetcher fetcher) {
@@ -44,17 +52,37 @@ public final class Scout {
             var json = new ObjectMapper();
             var greenhouse = new GreenhouseFetcher(client, json);
             var filter = new HardFilter();
-            if (args.length == 1 && "--dry-run".equals(args[0])) {
-                var jobs = greenhouse.fetch(DRY_RUN_BOARD);
-                long count = jobs.stream().filter(filter::matches).count();
-                System.out.printf("Dry run (Greenhouse / %s): %d fetched, %d passed the hard filter.%n",
-                        DRY_RUN_BOARD, jobs.size(), count);
+            if (args.length >= 1 && args.length <= 2 && "--dry-run".equals(args[0])) {
+                Board board = args.length == 1 ? new Board("Greenhouse", DRY_RUN_BOARD, greenhouse)
+                        : configuredBoards(client, json, greenhouse).stream()
+                                .filter(configured -> configured.token().equalsIgnoreCase(args[1]))
+                                .findFirst()
+                                .orElseThrow(() -> new IllegalArgumentException("Unknown board: " + args[1]));
+                dryRun(board, filter, args.length == 2);
                 return;
             }
             if (args.length != 0) {
-                throw new IllegalArgumentException("Usage: Scout [--dry-run]");
+                throw new IllegalArgumentException("Usage: Scout [--dry-run [company]]");
             }
             run(client, json, greenhouse, filter);
+        }
+    }
+
+    private static void dryRun(Board board, HardFilter filter, boolean verifyDetails)
+            throws IOException, InterruptedException {
+        var jobs = board.fetcher().fetch(board.token()).stream()
+                .collect(java.util.stream.Collectors.toMap(Job::id, job -> job, (first, duplicate) -> first,
+                        LinkedHashMap::new));
+        var eligible = jobs.values().stream().filter(filter::matches).toList();
+        System.out.printf("Dry run (%s / %s): %d fetched, %d passed the hard filter.%n",
+                board.provider(), board.token(), jobs.size(), eligible.size());
+        if (verifyDetails && !eligible.isEmpty()) {
+            Job sample = board.fetcher().enrich(eligible.getFirst());
+            if (sample.description().isBlank()) {
+                throw new IOException("The sample job has no description.");
+            }
+            System.out.printf("Verified job description for %s (%s).%n", sample.title(), sample.location());
+            System.out.println(sample.url());
         }
     }
 
@@ -62,19 +90,24 @@ public final class Scout {
             throws IOException, InterruptedException {
         var scorer = new LlmScorer(client, json, System.getenv("GEMINI_API_KEY"),
                 System.getenv().getOrDefault("GEMINI_MODEL", LlmScorer.DEFAULT_MODEL), readResume());
-        Companies companies = json.readValue(CONFIG.toFile(), Companies.class);
-        List<Board> boards = new ArrayList<>();
-        var lever = new LeverFetcher(client, json);
-        companies.greenhouse().forEach(token -> boards.add(new Board("Greenhouse", token, greenhouse)));
-        companies.lever().forEach(token -> boards.add(new Board("Lever", token, lever)));
-        List<Job> jobs = fetch(boards);
+        Map<String, Posting> jobs = fetch(configuredBoards(client, json, greenhouse));
 
         var state = new StateStore(STATE);
         Set<String> seen = state.load();
         List<Match> scored = new ArrayList<>();
         IOException scoringFailure = null;
-        for (Job job : jobs) {
+        for (Posting posting : jobs.values()) {
+            Job job = posting.job();
             if (seen.contains(job.id()) || !filter.matches(job)) {
+                continue;
+            }
+            try {
+                job = posting.fetcher().enrich(job);
+            } catch (IOException error) {
+                System.err.printf("Skipping posting %s (%s).%n", job.id(), error.getMessage());
+                continue;
+            }
+            if (!filter.matches(job)) {
                 continue;
             }
             try {
@@ -106,12 +139,43 @@ public final class Scout {
         }
     }
 
-    private static List<Job> fetch(List<Board> boards) throws IOException, InterruptedException {
-        List<Job> jobs = new ArrayList<>();
+    private record Posting(Job job, JobFetcher fetcher) {
+    }
+
+    private static List<Board> configuredBoards(HttpClient client, ObjectMapper json, GreenhouseFetcher greenhouse)
+            throws IOException {
+        Companies companies = json.readValue(CONFIG.toFile(), Companies.class);
+        var lever = new LeverFetcher(client, json);
+        var ashby = new AshbyFetcher(client, json);
+        Map<String, JobFetcher> careerSites = Map.of("google", new GoogleFetcher(client, json),
+                "microsoft", new MicrosoftFetcher(client, json), "salesforce", new SalesforceFetcher(client, json),
+                "amazon", new AmazonFetcher(client, json));
+        List<Board> boards = new ArrayList<>();
+        companies.greenhouse().forEach(token -> boards.add(new Board("Greenhouse", token, greenhouse)));
+        companies.lever().forEach(token -> boards.add(new Board("Lever", token, lever)));
+        if (companies.ashby() != null) {
+            companies.ashby().forEach(token -> boards.add(new Board("Ashby", token, ashby)));
+        }
+        if (companies.careerSites() != null) {
+            for (String token : companies.careerSites()) {
+                JobFetcher fetcher = careerSites.get(token);
+                if (fetcher == null) {
+                    throw new IOException("Unsupported career site: " + token);
+                }
+                boards.add(new Board("Careers", token, fetcher));
+            }
+        }
+        return boards;
+    }
+
+    private static Map<String, Posting> fetch(List<Board> boards) throws IOException, InterruptedException {
+        Map<String, Posting> jobs = new LinkedHashMap<>();
         int available = 0;
         for (Board board : boards) {
             try {
-                jobs.addAll(board.fetcher().fetch(board.token()));
+                for (Job job : board.fetcher().fetch(board.token())) {
+                    jobs.putIfAbsent(job.id(), new Posting(job, board.fetcher()));
+                }
                 available++;
             } catch (IOException error) {
                 System.err.printf("Skipping %s board %s (%s).%n", board.provider(), board.token(), error.getMessage());

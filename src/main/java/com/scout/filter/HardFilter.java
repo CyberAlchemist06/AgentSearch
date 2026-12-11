@@ -13,13 +13,15 @@ public final class HardFilter {
             "\\b(?:Engineer(?:ing)?|Developer|Architect(?:ure)?|Technical|Software|SRE|DevOps)\\b");
     private static final Pattern EXCLUDED = pattern(
             "\\b(?:Intern(?:ship)?|Graduate|Sales|Marketing|Front[\\s-]*End|Mobile|Android|iOS)\\b");
+    private static final Pattern AMAZON_SENIOR = pattern(
+            "\\b(?:SDE|Software Development Engineer)[\\s-]+(?:III|3)\\b");
 
     public boolean matches(Job job) {
         String title = job.title();
-        return LOCATION.matcher(job.location()).find()
-                && LEVEL.matcher(title).find()
-                && ENGINEERING.matcher(title).find()
-                && !EXCLUDED.matcher(title).find();
+        boolean engineeringLevel = LEVEL.matcher(title).find() && ENGINEERING.matcher(title).find();
+        boolean seniorAmazonRole = "amazon".equals(job.company()) && AMAZON_SENIOR.matcher(title).find();
+        return LOCATION.matcher(job.location()).find() && !EXCLUDED.matcher(title).find()
+                && (engineeringLevel || seniorAmazonRole);
     }
 
     private static Pattern pattern(String regex) {

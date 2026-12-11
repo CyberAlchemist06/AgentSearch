@@ -16,5 +16,14 @@
   "lever": [
     "binance",
     "acceldata"
+  ],
+  "ashby": [
+    "snowflake"
+  ],
+  "careerSites": [
+    "google",
+    "microsoft",
+    "salesforce",
+    "amazon"
   ]
 }
