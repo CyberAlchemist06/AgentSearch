@@ -1,0 +1,4 @@
+{
+  "greenhouse": ["stripe", "cloudflare", "rubrik", "zscaler", "phonepe", "razorpay"],
+  "lever": ["binance"]
+}

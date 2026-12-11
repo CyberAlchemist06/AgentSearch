@@ -1,0 +1,43 @@
+# India engineering job scout
+
+The scout checks public Greenhouse and Lever boards for senior engineering openings in India. It scores new postings against your resume, saves successfully scored posting IDs in `data/seen_jobs.txt`, and writes matches of 75/100 or higher to `data/daily_matches.md`, highest score first.
+
+## Run locally
+
+1. Install a Java 21 JDK and Maven. Run `mvn -version` and confirm Maven is using Java 21.
+2. Save your resume as UTF-8 plain text at `data/resume.txt`. The supplied PDF was extracted to that path in the original workspace. You can also provide the text in `SCOUT_RESUME_TEXT`, which takes precedence over the file.
+3. Run the tests and live dry run from the repository root.
+
+   ```sh
+   mvn clean test
+   mvn compile exec:java "-Dexec.args=--dry-run"
+   ```
+
+   The dry run fetches the Cloudflare Greenhouse board and prints the fetched and filtered counts. It requires no resume or credentials and writes neither output file.
+
+4. For a scored run, create a key in Google AI Studio and set it as `GEMINI_API_KEY` in your shell environment. Then run `mvn compile exec:java`. The scorer defaults to `gemini-3.5-flash-lite`. Locally you can set `GEMINI_MODEL` to another Gemini model that supports structured output. [Google AI Studio API keys](https://aistudio.google.com/apikey) · [Gemini structured output](https://ai.google.dev/gemini-api/docs/structured-output)
+
+## Set up GitHub Actions
+
+1. Push the project to the GitHub repository's default branch. Enable Actions for the repository and ensure its rules allow the workflow's `GITHUB_TOKEN` to push commits to the default branch. The workflow declares `contents: write`.
+2. In the repository, go to **Settings → Secrets and variables → Actions → Secrets → New repository secret**. Add `GEMINI_API_KEY` and paste your Gemini key into **Secret**. Click **Add secret**. [GitHub repository secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#creating-secrets-for-a-repository)
+3. Add `SCOUT_RESUME_TEXT` the same way, using the contents of `data/resume.txt` as its value. The PDF and local text are Git-ignored by default. If your private repository already tracks `data/resume.txt`, the runner can read that file and you can omit the resume secret. Scoring sends the resume text and public job posting to Gemini.
+4. For optional Telegram delivery, create a bot with **@BotFather**, then open the bot chat and send it a message. Use the Bot API's `getUpdates` method with your bot token and read `result[].message.chat.id`. Add repository secrets named `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` with those two values. When both secrets are set and there are matches, the bot sends the Markdown file to that chat. [Telegram bot setup](https://core.telegram.org/bots/tutorial) · [Telegram getUpdates](https://core.telegram.org/bots/api#getupdates)
+5. Open **Actions → Daily job scout → Run workflow**, choose the default branch, and run it. The workflow is scheduled at 08:00 IST daily (`30 2 * * *` UTC). It tests before scoring and stages only the state and digest files. It pushes a commit only when those files have changes.
+
+## Boards and scoring
+
+Edit the `greenhouse` and `lever` token arrays in [config/companies.json](config/companies.json). The Lever list starts with Binance. Greenhouse includes Stripe, Cloudflare, Rubrik, Zscaler, PhonePe, and Razorpay. At setup, the requested PhonePe and Razorpay Greenhouse tokens returned HTTP 404. Individual feed failures are logged and skipped. The run fails if no feed is available. [Greenhouse Job Board API](https://developers.greenhouse.io/job-board.html) · [Lever Postings API](https://github.com/lever/postings-api)
+
+The title filter looks for engineering seniority and excludes internships, graduate roles, sales, marketing, frontend, and mobile roles. The location filter accepts explicit India or a target city, including Bangalore and Gurgaon aliases. A generic remote posting needs an India location signal to pass.
+
+Gemini returns separate rubric scores. Java validates and adds them to produce the match score.
+
+| Criterion | Points |
+| --- | ---: |
+| Core stack, including enterprise Java, SQL, Kafka, IBM MQ, Solace, and distributed systems | 40 |
+| Level and scope, emphasizing Staff or Principal IC and Solutions Architect responsibilities | 30 |
+| Domain, including payments, billing, FinTech, cloud infrastructure, and security | 20 |
+| India location, favoring the target cities and Remote India | 10 |
+
+Only successfully scored postings are marked seen, including those below 75. A scoring failure stops the run after saving any scores already completed. The next run can pick up the failed posting. IDs are scoped to the provider and board. The digest reflects the latest run's newly scored matches and uses the India calendar date.

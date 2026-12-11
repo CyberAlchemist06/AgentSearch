@@ -1,0 +1,50 @@
+name: Daily job scout
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Run tests
+        run: mvn --batch-mode test
+      - name: Scout jobs and write digest
+        id: scout
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCOUT_RESUME_TEXT: ${{ secrets.SCOUT_RESUME_TEXT }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: mvn --batch-mode exec:java
+      - name: Commit and push output changes
+        if: ${{ !cancelled() && (steps.scout.outcome == 'success' || steps.scout.outcome == 'failure') }}
+        run: |
+          for output in data/seen_jobs.txt data/daily_matches.md; do
+            if [ -e "$output" ]; then
+              git add -- "$output"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update daily job scout digest'
+            git push origin "HEAD:$GITHUB_REF"
+          fi
