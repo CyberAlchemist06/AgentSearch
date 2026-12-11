@@ -1,4 +1,20 @@
 {
-  "greenhouse": ["stripe", "cloudflare", "rubrik", "zscaler", "phonepe", "razorpay"],
-  "lever": ["binance"]
+  "greenhouse": [
+    "stripe",
+    "cloudflare",
+    "rubrik",
+    "zscaler",
+    "phonepe",
+    "razorpay",
+    "databricks",
+    "harnessinc",
+    "mongodb",
+    "okta",
+    "smartsheet",
+    "twilio"
+  ],
+  "lever": [
+    "binance",
+    "acceldata"
+  ]
 }

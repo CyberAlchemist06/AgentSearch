@@ -27,7 +27,7 @@ The scout checks public Greenhouse and Lever boards for senior engineering openi
 
 ## Boards and scoring
 
-Edit the `greenhouse` and `lever` token arrays in [config/companies.json](config/companies.json). The Lever list starts with Binance. Greenhouse includes Stripe, Cloudflare, Rubrik, Zscaler, PhonePe, and Razorpay. At setup, the requested PhonePe and Razorpay Greenhouse tokens returned HTTP 404. Individual feed failures are logged and skipped. The run fails if no feed is available. [Greenhouse Job Board API](https://developers.greenhouse.io/job-board.html) · [Lever Postings API](https://github.com/lever/postings-api)
+Edit the `greenhouse` and `lever` token arrays in [config/companies.json](config/companies.json). Use a public board token and check that its postings include India locations. The requested PhonePe and Razorpay Greenhouse tokens returned HTTP 404 when checked. Individual feed failures are logged and skipped. The run fails if no feed is available. [Greenhouse Job Board API](https://developers.greenhouse.io/job-board.html) · [Lever Postings API](https://github.com/lever/postings-api)
 
 The title filter looks for engineering seniority and excludes internships, graduate roles, sales, marketing, frontend, and mobile roles. The location filter accepts explicit India or a target city, including Bangalore and Gurgaon aliases. A generic remote posting needs an India location signal to pass.
 
