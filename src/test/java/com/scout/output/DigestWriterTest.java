@@ -45,6 +45,23 @@ class DigestWriterTest {
         assertTrue(Files.readString(file).contains("No newly scored roles reached 75/100."));
     }
 
+    @Test
+    void preservesMatchesAcrossRunsOnTheSameIndiaDate() throws Exception {
+        Path file = directory.resolve("daily_matches.md");
+        var writer = new DigestWriter();
+        LocalDate date = LocalDate.of(2026, 12, 11);
+        writer.write(file, date, List.of(match("First match", 76)));
+        writer.write(file, date, List.of(match("Second match", 95)));
+        String digest = Files.readString(file);
+        assertTrue(digest.indexOf("95/100") < digest.indexOf("76/100"));
+        assertTrue(digest.contains("First match"));
+        assertTrue(writer.write(file, date, List.of()).isEmpty());
+        assertEquals(digest, Files.readString(file));
+
+        writer.write(file, date.plusDays(1), List.of());
+        assertFalse(Files.readString(file).contains("First match"));
+    }
+
     private static Match match(String title, int score) {
         var job = new Job(title, "Example", title, "Pune", "", URI.create("https://example.com/apply"));
         return new Match(job, new Score(score, "Staff IC", List.of("Kafka"), List.of("Cassandra"),

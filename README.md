@@ -40,4 +40,4 @@ Gemini returns separate rubric scores. Java validates and adds them to produce t
 | Domain, including payments, billing, FinTech, cloud infrastructure, and security | 20 |
 | India location, favoring the target cities and Remote India | 10 |
 
-Only successfully scored postings are marked seen, including those below 75. A scoring failure stops the run after saving any scores already completed. The next run can pick up the failed posting. IDs are scoped to the provider and board. The digest reflects the latest run's newly scored matches and uses the India calendar date.
+Only successfully scored postings are marked seen, including those below 75. The scout retries temporary Gemini service failures and rate limits. If scoring still fails, the next run can pick up the failed posting after saving any completed scores. IDs are scoped to the provider and board. The digest accumulates new matches across runs on the same India calendar date.
