@@ -192,6 +192,18 @@ fivetran · Bengaluru, Karnataka, India, APAC
 - **Resume tweak** — Highlight direct experience with high-volume data ingestion, incremental data loading workflows, and batch/stream processing pipelines to map more closely to Fivetran's core data movement product focus.
 - **Recommendation** — Strong Hire. The candidate's deep distributed systems and Java background easily transfers to data pipeline engineering, though logistics around hybrid work in Bangalore should be clarified.
 
+## Sr. Software Dev Engineer, Amazon Business — 89/100
+
+amazon · Hyderabad, Telangana, IND / India
+
+[Apply](<https://www.amazon.jobs/en/jobs/10624826/sr-software-dev-engineer-amazon-business>)
+
+- **Seniority fit** — The candidate is a Principal Engineer with 15+ years of experience, aligning well with the Senior/Principal IC scope requested by the Amazon Business posting.
+- **Matched signals** — 15+ years of software engineering experience exceeding the minimum requirements; Extensive background in Core Java, object-oriented design, and distributed systems; Hands-on experience with event-driven messaging including Apache Kafka, IBM MQ, and Solace; Strong technical leadership, architectural ownership, and experience driving multi-tiered enterprise implementations; Experience with AI-assisted engineering workflows matching Amazon's interest in GenAI tools
+- **Gaps** — Primary domain is enterprise billing and financial platforms \(ORMB\) rather than large-scale e-commerce or B2B procurement platforms; Location is listed as Pune, India, while the posting specifies Hyderabad, Telangana
+- **Resume tweak** — Explicitly highlight large-scale distributed transaction volumes and high-availability operational metrics \(like 99.999% availability or high TPS\) to closely mirror Amazon's operational scale requirements.
+- **Recommendation** — Strong Hire for senior IC tracks; proceed to technical phone screen to evaluate distributed systems design and cultural alignment with Leadership Principles.
+
 ## Principal Software Engineer — 88/100
 
 toast · Chennai / Chennai, Tamil Nadu, India
@@ -215,6 +227,18 @@ toast · Bengaluru, Karnataka, India
 - **Gaps** — Lack of hands-on commercial experience shipping production LLM-powered applications and agents; No direct record of designing and executing formal evaluations for AI/ML systems; Primary stack leans heavily on proprietary enterprise platforms \(ORMB\) rather than modern cloud-native AWS microservices architectures
 - **Resume tweak** — Highlight explicit backend Java service development separate from proprietary ORMB frameworks, and emphasize any custom algorithm implementations or AI tool adoption metrics to bridge the gap toward the Applied AI product requirements.
 - **Recommendation** — Interview the candidate to assess their core Java, distributed systems, and architectural problem-solving capabilities, while evaluating their potential to ramp up quickly on modern LLM agent development and AWS cloud-native tooling.
+
+## Solutions Architect, ISV — 88/100
+
+amazon · Noida, Uttar Pradesh, IND / India
+
+[Apply](<https://www.amazon.jobs/en/jobs/10457702/solutions-architect-isv>)
+
+- **Seniority fit** — Strong seniority fit as a Principal engineer with 15+ years of experience aligning well with high-level architecture and advisory expectations, though the role is tailored to a Solutions Architect profile rather than deep back-end ORMB engineering.
+- **Matched signals** — 15+ years of experience in enterprise backend and distributed systems architecture; Strong background in Core Java, REST APIs, and event-driven messaging \(Kafka, Solace, IBM MQ\); Extensive experience in design, implementation, and consulting with global banking and enterprise clients; Based in Pune, India, which is an eligible location for the AWS India ISV team; Experience building proofs of concept, technical documentation, and reusable modules
+- **Gaps** — Direct hands-on experience with AWS cloud infrastructure and native services is not explicitly detailed in the resume; Primary domain expertise is heavily anchored in Oracle Billing/FinTech \(ORMB\) rather than broader cloud ISV architectures; Management experience of managing a team of solution architects/sales engineers is not apparent
+- **Resume tweak** — Highlight cloud-native deployments, container orchestration \(Kubernetes\) scaling, and any exposure to AWS or multi-cloud environments alongside the enterprise Java and messaging stack.
+- **Recommendation** — Apply. The candidate's extensive enterprise architecture, consulting, and messaging background provides a strong foundation for a Solutions Architect role, provided they emphasize customer-facing advisory skills and familiarity with cloud migration patterns during interviews.
 
 ## Staff Software Engineer - Platform and Infrastructure — 86/100
 
@@ -251,6 +275,18 @@ elastic · India
 - **Gaps** — No explicit professional experience with the Elastic Stack \(Elasticsearch, Kibana, Logstash, Beats\) or cluster topology sizing; Lacks Elastic certifications or direct proof of deep operational experience with shard strategies, data tiers, and index mappings; Background focuses on Oracle Billing and payment platforms rather than search/observability/security infrastructure
 - **Resume tweak** — Highlight any underlying distributed system, JVM tuning, Linux performance troubleshooting, and large-scale data ingestion or indexing work to bridge the gap toward Elasticsearch operational capabilities.
 - **Recommendation** — Interview with caution regarding the non-negotiable requirement for deep Elasticsearch expertise, but consider him if the team is willing to cross-train a senior distributed systems and enterprise Java architect.
+
+## Principal Software Engineering Manager — 85/100
+
+microsoft · India, Karnataka, Bangalore
+
+[Apply](<https://apply.careers.microsoft.com/careers/job/1970393557075875>)
+
+- **Seniority fit** — The candidate has 15+ years of experience and currently serves as a Principal Consultant/Engineer, making them well-aligned with the seniority expectations of a Principal-level IC or Engineering Manager role. However, their resume highlights individual contributor and consulting tracks rather than formal people management of engineering teams.
+- **Matched signals** — 15+ years of software engineering experience exceeding the 10+ year minimum; Strong background in enterprise backend development, Java, and event-driven messaging \(Kafka, Solace, IBM MQ\); Deep expertise in billing and monetization platforms, matching cloud integration billing requirements; Experience with AI-assisted workflows and tooling \(OpenAI Codex, VS Code\); Located in Bengaluru/Pune, India, fitting the regional location criteria; Proven track record of cross-functional enterprise platform delivery
+- **Gaps** — Lack of explicit people management experience \(hiring, managing direct reports, building engineering teams\) which is core to the Microsoft Engineering Manager title; Primary cloud hyperscaler control-plane or native ISV marketplace ecosystem integration experience is not explicitly demonstrated; Modern cloud-native language stack depth \(Go, Rust, C\#, or C++\) is secondary compared to Java and Oracle-specific technologies
+- **Resume tweak** — Explicitly highlight any past experience managing or mentoring engineering teams, conducting performance reviews, and leading direct reports to bridge the gap for the Engineering Manager title.
+- **Recommendation** — Proceed with an initial screening to evaluate leadership capabilities and transition potential from a Principal IC/Consultant role into a formal Engineering Management position, while verifying cloud platform and control-plane aptitude.
 
 ## Senior Software Development Engineer in Test — 83/100
 
@@ -336,6 +372,18 @@ mongodb · Bengaluru / Gurugram, Haryana, India
 - **Resume tweak** — Highlight customer-facing architecture reviews, technical discovery workshops, and proof-of-concept deliveries more prominently at the top of the resume to align closer with a Solutions Architecture profile.
 - **Recommendation** — Proceed with caution due to the location gap \(Pune vs Bangalore/Chennai\) and lack of direct MongoDB expertise, but consider for an interview if they are willing to relocate and possess strong general enterprise architectural capabilities.
 
+## Sr Software Dev Engineer, GTTS — 81/100
+
+amazon · Hyderabad, Telangana, IND / India
+
+[Apply](<https://www.amazon.jobs/en/jobs/10627517/sr-software-dev-engineer-gtts>)
+
+- **Seniority fit** — Strong Senior/Principal IC fit based on 15+ years of experience, architecture leadership, and backend systems background, though the domain profile leans toward enterprise billing/FinTech rather than supply chain/transportation logistics.
+- **Matched signals** — 15+ years of software development and backend systems experience; Extensive experience leading design and architecture of new and existing systems; Strong distributed systems background with enterprise Java, REST APIs, and event-driven messaging \(Kafka, IBM MQ, Solace\); Experience with AI-assisted development workflows and tools \(OpenAI Codex, VS Code\); Proven track record of mentoring, technical leadership, and driving cross-team projects
+- **Gaps** — Lacks direct experience with big data processing technologies like Spark, Scala, Hadoop, or EMR; No direct AWS cloud-native service architecture listed \(experience centered around Oracle and on-prem/hybrid enterprise platforms\); Lacks supply chain, transportation operations, or logistics domain background
+- **Resume tweak** — Highlight cloud deployments, AWS-adjacent infrastructure experience, and scale metrics associated with high-throughput backend batch and real-time event processing.
+- **Recommendation** — Proceed with interview. The candidate exceeds the technical depth and seniority requirements, but technical screeners should probe adaptability to distributed cloud data frameworks \(Spark/AWS\) and transportation/logistics problem spaces.
+
 ## Senior Engineering Manager, Backend — 80/100
 
 harvey · Bengaluru / India
@@ -383,6 +431,18 @@ toast · Chennai / Chennai, Tamil Nadu, India
 - **Gaps** — Primary location mismatch \(candidate is in Pune, while role is hybrid in Chennai\); Limited modern production frontend experience with React and TypeScript; Overqualified for a P3/Senior level position which asks for 6-9 years of experience
 - **Resume tweak** — Highlight any secondary frontend or UI work done within Oracle ADF or custom dashboards to better align with the full-stack requirements of the role.
 - **Recommendation** — Do not recommend for this specific P3 role due to overqualification and geographic location mismatch, but consider for higher-level Staff/Principal architecture positions.
+
+## Staff Software Engineer, Play Games Services — 80/100
+
+google · Bengaluru, Karnataka, India
+
+[Apply](<https://www.google.com/about/careers/applications/jobs/results/72536355439026886>)
+
+- **Seniority fit** — Strong seniority alignment with 15+ years of experience operating at a Principal/Consultant IC level, well exceeding the 12-15+ year expectations, though domain exposure leans toward enterprise billing rather than consumer mobile games infrastructure.
+- **Matched signals** — 15+ years of backend and distributed systems engineering experience; Deep expertise in Core Java, REST APIs, and event-driven messaging \(Kafka, Solace, IBM MQ\); Extensive experience designing large-scale distributed systems, fault tolerance, and platform migrations; Demonstrated technical leadership as a Principal Consultant and architectural owner across global enterprise projects; Based in Pune, India, with remote/hybrid flexibility aligned to major tech hubs
+- **Gaps** — Lack of direct mobile gaming, Android development, or GMSCore / SDK design experience; Primary domain expertise is in enterprise billing and FinTech/banking platforms \(ORMB\) rather than consumer-facing game platforms or telemetry; Does not explicitly highlight consumer-facing low-latency consumer web/mobile app infrastructure
+- **Resume tweak** — Highlight scalable Java server-side architecture, high-throughput REST APIs, and low-latency asynchronous messaging components to mirror the distributed systems requirements of the Google Play Games role.
+- **Recommendation** — Proceed with an interview to evaluate broad distributed systems, Java backend capabilities, and technical leadership, while probing for adaptability to consumer-facing gaming infrastructure.
 
 ## Applied AI Architect — 79/100
 
@@ -432,6 +492,42 @@ starburst · India
 - **Resume tweak** — Highlight systems reliability, platform upgrades, and infrastructure automation aspects of past database and billing platform rollouts to bridge the gap toward backend platform engineering.
 - **Recommendation** — Not recommended for this specific Build \& Delivery infrastructure role due to a mismatch in domain focus \(Enterprise Billing vs. Data Infrastructure/CI-CD platforms\), though the candidate possesses strong general Java and distributed systems seniority.
 
+## Senior Solutions Architect — 79/100
+
+mongodb · Bengaluru / Mumbai, Maharashtra, India
+
+[Apply](<https://www.mongodb.com/careers/job/?gh_jid=8484559>)
+
+- **Seniority fit** — The candidate has 15+ years of experience, placing them well within the senior 12-15+ IC bracket. However, their background is heavily rooted in backend engineering, distributed systems, and enterprise billing implementations rather than pre-sales or client-facing solution architecture for specific database platforms.
+- **Matched signals** — 15+ years of professional software engineering and architecture experience; Extensive background in Core Java, SQL, and enterprise distributed systems; Experience with event-driven messaging including Apache Kafka and IBM MQ; Based in Pune, India, aligning with the regional location criteria; Strong technical leadership, client interaction, and architecture documentation history
+- **Gaps** — Lack of explicit pre-sales or commercial solution consulting experience \(MongoDB role requires 5+ years in pre-sales\); No direct mention of MongoDB or modern NoSQL document database expertise; Absence of formal sales methodology training such as MEDDPICC or Command of the Message
+- **Resume tweak** — Highlight client-facing consulting responsibilities, proof-of-concept \(PoC\) delivery, and technical advisory tasks performed during enterprise platform implementations to better align with the pre-sales solution architect requirements.
+- **Recommendation** — Moderate fit. While the candidate possesses exceptional technical depth and enterprise architecture experience matching the seniority requirements, the specific mandate for a pre-sales and database-focused solution architect role makes this a transitional move requiring strong emphasis on past stakeholder management and advisory capabilities.
+
+## Staff Software Engineer, Backend — 79/100
+
+okta · Bengaluru
+
+[Apply](<https://www.okta.com/company/careers/job-listing/?gh_jid=8484344>)
+
+- **Seniority fit** — The candidate has 15+ years of experience operating at a Principal level, which exceeds the minimum requirement of 7+ years and aligns well with the Staff/Principal scope requested by Okta.
+- **Matched signals** — 15+ years of progressive software engineering and architecture experience; Deep expertise in Core Java and distributed backend systems; Extensive experience with MySQL and relational database operations; Hands-on background building and securing RESTful APIs at scale; Experience using AI-assisted coding tools and workflows; Based in India with confirmed location match
+- **Gaps** — Lack of explicit enterprise Spring Framework experience listed on the resume; Domain experience is heavily weighted toward enterprise billing and ORMB rather than IAM, OAuth, SAML, or device security; No direct mention of cloud-native microservices mesh architectures or gRPC
+- **Resume tweak** — Highlight any underlying usage of Spring or Spring Boot within recent Java backend projects and explicitly detail exposure to security protocols, token handling, or authentication mechanisms if applicable.
+- **Recommendation** — Interview. The candidate brings exceptional seniority, distributed systems chops, and core Java competency that map closely to a Staff engineering profile, though technical vetting should confirm modern cloud microservices and identity/security domain adaptability.
+
+## Senior Solutions Architect — 78/100
+
+mongodb · Mumbai / Mumbai, Maharashtra, India
+
+[Apply](<https://www.mongodb.com/careers/job/?gh_jid=8476006>)
+
+- **Seniority fit** — The candidate has 15+ years of experience, placing them above the minimum threshold and well-suited for a senior technical role, though their background is heavily focused on enterprise backend engineering and Oracle billing platforms rather than pre-sales solution architecture.
+- **Matched signals** — 15+ years of total professional experience exceeding the minimum requirement; Strong Core Java, SQL, and event-driven messaging \(Kafka, IBM MQ, Solace\) expertise; Experience designing scalable distributed systems and integrations; Customer-facing implementation and consultancy background; Based in India with proximity / flexibility for the Mumbai location
+- **Gaps** — Lack of explicit commercial pre-sales or enterprise software sales experience; No direct MongoDB database administration, development, or migration experience listed; Heavy reliance on Oracle Revenue Management and Billing \(ORMB\) ecosystem rather than general NoSQL or modern cloud databases
+- **Resume tweak** — Highlight customer discovery, proof-of-concept \(PoC\) delivery, and stakeholder management responsibilities more prominently to bridge the gap toward a pre-sales Solutions Architect profile.
+- **Recommendation** — Proceed with an initial screen to evaluate the candidate's communication skills, comfort with customer-facing technical advocacy, and aptitude for learning NoSQL architectures, given their strong technical foundation.
+
 ## Staff Software Engineer, dbt core — 77/100
 
 fivetran · Bangalore, India / Bengaluru, Karnataka, India, APAC
@@ -479,6 +575,18 @@ toast · Bengaluru, Karnataka, India
 - **Gaps** — Lack of hands-on enterprise Security Engineering experience in DLP \(Data Loss Prevention\) and SASE/SSE platforms; Missing operational ownership of Zero Trust Network Access \(ZTNA\), Secure Web Gateway \(SWG\), and Cloud Access Security Broker \(CASB\); Domain experience is heavily focused on FinTech billing and payments rather than enterprise cybersecurity controls
 - **Resume tweak** — Highlight any enterprise security integrations, access management, or compliance controls implemented during backend payment and banking platform rollouts.
 - **Recommendation** — Not recommended for this specific Corporate Security Engineer role due to the fundamental mismatch in domain expertise \(Security vs. Backend/Billing\), despite the candidate's strong general engineering seniority.
+
+## Principal Software Engineering Manager — 77/100
+
+microsoft · India, Telangana, Hyderabad
+
+[Apply](<https://apply.careers.microsoft.com/careers/job/1970393557132204>)
+
+- **Seniority fit** — The candidate has 15+ years of experience and is currently operating as a Principal Engineer / Consultant, meeting the senior tenure expectations. However, their background is heavily focused on enterprise billing platforms \(ORMB\) and financial services rather than cloud infrastructure management, and the posting is for a Principal Software Engineering Manager role requiring direct people management experience.
+- **Matched signals** — 15+ years of professional technical engineering experience exceeding the 12+ years minimum requirement; Strong background in Core Java, object-oriented programming, and enterprise backend systems; Experience designing, building, and scaling distributed systems, asynchronous messaging \(Kafka, IBM MQ, Solace\), and Kubernetes infrastructure; Located in India \(Pune\) with remote/flexible geography alignment; Experience leading backend architecture, technical decisions, and cross-team integrations
+- **Gaps** — Lack of explicit people management experience \(hiring, coaching, direct reports management\) required for the managerial aspect of the role; Domain experience is heavily rooted in FinTech, billing systems \(ORMB\), and banking rather than core cloud infrastructure, compute platforms, or cloud-native security; Primary coding language stack emphasizes Java and ORMB 4GL scripts rather than system-level languages like C, C++, C\#, or Go typically tied to Azure core compute work
+- **Resume tweak** — Highlight leadership, cross-team collaboration, technical roadmap ownership, and production reliability practices to better align with the engineering manager and architecture scoping aspects of the role.
+- **Recommendation** — Proceed with caution or apply only if open to transitioning from a deep individual contributor / technical consultant track into a core infrastructure software engineering management role, as the domain shift from financial billing to cloud compute is substantial.
 
 ## Principal Software Engineer — 75/100
 
@@ -551,4 +659,16 @@ paytm · Noida, Uttar Pradesh / India
 - **Gaps** — Lack of hands-on production experience with modern data lake and big data tools \(Spark, Airflow, AWS EMR, S3, Iceberg\); Role requires a 4–7 year data engineer, whereas the candidate is a 15+ year Principal software/backend engineer; Missing operational focus on columnar storage formats \(Parquet\), data catalogs \(Glue\), and OLAP data stores \(StarRocks, ClickHouse\)
 - **Resume tweak** — Highlight any data pipeline development, large-scale batch processing, or database migration work done using Java and SQL to bridge the gap toward data engineering concepts.
 - **Recommendation** — Do not recommend for this specific Senior Data Engineer role because the candidate's profile is heavily focused on enterprise backend billing applications \(ORMB\) rather than big data engineering platforms \(Spark/Airflow/Lakehouse\).
+
+## Senior Software Engineer - Distributed Systems — 75/100
+
+microsoft · India, Telangana, Hyderabad
+
+[Apply](<https://apply.careers.microsoft.com/careers/job/1970393556999798>)
+
+- **Seniority fit** — The candidate is a Principal Engineer with 15+ years of experience, whereas the role asks for a Senior Software Engineer with a minimum of 4 to 6+ years. While the candidate is technically overqualified in terms of years of experience, their deep distributed systems and backend background aligns well with senior engineering expectations.
+- **Matched signals** — 15+ years of professional engineering experience exceeding the minimum requirements; Extensive background in Core Java, REST APIs, and enterprise-grade software development; Strong expertise in distributed systems, asynchronous messaging \(Kafka, Solace, IBM MQ\), and Kubernetes; Experience with AI-assisted development workflows and emerging tooling \(OpenAI Codex\); Based in Pune, India, matching the regional location criteria
+- **Gaps** — Domain experience is heavily rooted in enterprise billing and FinTech \(ORMB\) rather than consumer/productivity AI platforms or large-scale information retrieval; Lacks explicit production experience building LLM-powered applications or semantic search engines at scale, despite mentioning AI-assisted development workflows; Primary stack leans toward enterprise Oracle systems and Java rather than the C\#/C++ ecosystem frequently associated with Microsoft core services
+- **Resume tweak** — Highlight any direct experience with algorithmic design, large-scale data processing pipelines, and AI integration workflows to better bridge the gap toward Microsoft's AI and productivity platform requirements.
+- **Recommendation** — Proceed with an interview to evaluate distributed systems fundamentals and cross-functional leadership, but probe deeply into the candidate's transition from enterprise billing to consumer-facing or productivity AI-driven software.
 
