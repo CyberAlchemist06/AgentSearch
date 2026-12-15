@@ -48,7 +48,7 @@ jobs:
       - name: Commit and push output changes
         if: ${{ !cancelled() && (steps.scout.outcome == 'success' || steps.scout.outcome == 'failure') }}
         run: |
-          for output in data/seen_jobs.txt data/daily_matches.md; do
+          for output in data/seen_jobs.txt data/daily_matches.md data/last_24_hours_matches.md; do
             if [ -e "$output" ]; then
               git add -- "$output"
             fi

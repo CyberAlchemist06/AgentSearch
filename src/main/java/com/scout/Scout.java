@@ -22,6 +22,7 @@ import java.net.http.HttpClient;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -35,6 +36,7 @@ public final class Scout {
     private static final Path RESUME = Path.of("data", "resume.txt");
     private static final Path STATE = Path.of("data", "seen_jobs.txt");
     private static final Path DIGEST = Path.of("data", "daily_matches.md");
+    private static final Path ROLLING_DIGEST = Path.of("data", "last_24_hours_matches.md");
     private static final String DRY_RUN_BOARD = "cloudflare";
 
     private record Companies(List<String> greenhouse, List<String> lever, List<String> ashby,
@@ -88,6 +90,10 @@ public final class Scout {
 
     private static void run(HttpClient client, ObjectMapper json, GreenhouseFetcher greenhouse, HardFilter filter)
             throws IOException, InterruptedException {
+        var writer = new DigestWriter();
+        if (Files.exists(ROLLING_DIGEST)) {
+            writer.writeRolling(ROLLING_DIGEST, Instant.now(), List.of());
+        }
         var scorer = new LlmScorer(client, json, System.getenv("GEMINI_API_KEY"),
                 System.getenv().getOrDefault("GEMINI_MODEL", LlmScorer.DEFAULT_MODEL), readResume());
         Map<String, Posting> jobs = fetch(configuredBoards(client, json, greenhouse));
@@ -122,9 +128,10 @@ public final class Scout {
             throw scoringFailure;
         }
 
-        var writer = new DigestWriter();
-        LocalDate date = LocalDate.now(ZoneId.of("Asia/Kolkata"));
+        Instant now = Instant.now();
+        LocalDate date = LocalDate.ofInstant(now, ZoneId.of("Asia/Kolkata"));
         var matches = writer.write(DIGEST, date, scored);
+        writer.writeRolling(ROLLING_DIGEST, now, matches);
         if (!scored.isEmpty() || Files.notExists(STATE)) {
             state.save(seen);
         }

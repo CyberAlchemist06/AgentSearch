@@ -6,9 +6,12 @@ import com.scout.score.Score;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -16,6 +19,8 @@ import java.util.stream.Collectors;
 public final class DigestWriter {
     public static final int MIN_SCORE = 75;
     private static final Pattern SECTION_TITLE = Pattern.compile("^## .* — ([0-9]{1,3})/100$");
+    private static final String ROLLING_HEADING = "# Job matches from the last 24 hours\n\n";
+    private static final Pattern MATCHED_AT = Pattern.compile("(?m)^<!-- matched-at: ([0-9TZ:.-]+) -->$");
 
     public record Match(Job job, Score score) {
     }
@@ -40,6 +45,36 @@ public final class DigestWriter {
         sections.forEach(section -> markdown.append(section.markdown()).append("\n\n"));
         AtomicText.write(path, markdown.toString());
         return matches;
+    }
+
+    public void writeRolling(Path path, Instant now, List<Match> matches) throws IOException {
+        Instant cutoff = now.minus(Duration.ofHours(24));
+        var sections = new LinkedHashMap<String, Section>();
+        for (Section section : readSections(path, ROLLING_HEADING)) {
+            var timestamp = MATCHED_AT.matcher(section.markdown());
+            if (timestamp.find() && Instant.parse(timestamp.group(1)).isAfter(cutoff)) {
+                sections.put(applicationLink(section), section);
+            }
+        }
+        for (Match match : matches) {
+            Section section = render(match);
+            sections.putIfAbsent(applicationLink(section), new Section(section.score(),
+                    section.markdown() + "\n\n<!-- matched-at: " + now + " -->"));
+        }
+
+        var markdown = new StringBuilder(ROLLING_HEADING);
+        if (sections.isEmpty()) {
+            markdown.append("No qualifying matches were found in the last 24 hours.\n");
+        } else {
+            markdown.append(sections.values().stream().sorted(Comparator.comparingInt(Section::score).reversed())
+                    .map(Section::markdown).collect(Collectors.joining("\n\n", "", "\n")));
+        }
+        AtomicText.write(path, markdown.toString());
+    }
+
+    private static String applicationLink(Section section) {
+        return section.markdown().lines().filter(line -> line.startsWith("[Apply](<"))
+                .findFirst().orElseThrow();
     }
 
     private static List<Section> readSections(Path path, String heading) throws IOException {
