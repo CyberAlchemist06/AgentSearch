@@ -159,6 +159,7 @@ careers:microsoft:1970393556979403
 careers:microsoft:1970393556991524
 careers:microsoft:1970393556992543
 careers:microsoft:1970393556994902
+careers:microsoft:1970393556994919
 careers:microsoft:1970393556999798
 careers:microsoft:1970393557000927
 careers:microsoft:1970393557006368
@@ -214,6 +215,7 @@ careers:microsoft:1970393557114797
 careers:microsoft:1970393557115333
 careers:microsoft:1970393557130479
 careers:microsoft:1970393557132204
+careers:microsoft:1970393557138274
 careers:salesforce:JR327810
 careers:salesforce:JR353962
 careers:salesforce:JR356805
@@ -372,6 +374,7 @@ greenhouse:mongodb:8462604
 greenhouse:mongodb:8467935
 greenhouse:mongodb:8476006
 greenhouse:mongodb:8484337
+greenhouse:mongodb:8484523
 greenhouse:mongodb:8484559
 greenhouse:netskope:7906191
 greenhouse:netskope:7981775
@@ -449,6 +452,7 @@ greenhouse:okta:8472498
 greenhouse:okta:8484344
 greenhouse:okta:8484346
 greenhouse:okta:8484371
+greenhouse:okta:8487643
 greenhouse:rubrik:7270376
 greenhouse:rubrik:7715043
 greenhouse:rubrik:8222564
