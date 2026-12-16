@@ -1,5 +1,33 @@
 # Job matches from the last 24 hours
 
+## Software Development Engineer III, ProfitSphere — 89/100
+
+amazon · Bengaluru, Karnataka, IND / India
+
+[Apply](<https://www.amazon.jobs/en/jobs/10626056/software-development-engineer-iii-profitsphere>)
+
+- **Seniority fit** — The candidate has over 15 years of experience, holding Principal Consultant and Principal Engineer roles, perfectly aligning with the senior IC scope requested by the SDE III description.
+- **Matched signals** — 15+ years of software development and architecture experience; Strong core Java background and enterprise platform experience; Extensive experience with event-driven messaging \(Kafka, IBM MQ, Solace\); Demonstrated technical leadership, architecture ownership, and cross-team communication; Hands-on experience with AI-assisted development workflows \(OpenAI Codex\)
+- **Gaps** — Primary domain is enterprise billing/ORMB rather than massive e-commerce retail supply chain data pipelines; Located in Pune rather than Bengaluru or Hyderabad \(though within India\)
+- **Resume tweak** — Highlight large-scale data pipeline engineering and high-throughput distributed transaction processing to better align with the distributed systems and graph data requirements of the ProfitSphere platform.
+- **Recommendation** — Strong Hire candidate to interview. Their extensive Principal-level tenure and solid core Java/messaging stack match the senior engineering requirements closely.
+
+<!-- matched-at: 2026-12-16T07:14:57.105784677Z -->
+
+## Software Development Engineer III, FireTV — 82/100
+
+amazon · Bengaluru, Karnataka, IND / India
+
+[Apply](<https://www.amazon.jobs/en/jobs/10630588/software-development-engineer-iii-firetv>)
+
+- **Seniority fit** — The candidate is a Principal Engineer and Consultant with 15+ years of experience, making them well-suited for a senior IC role like SDE III at Amazon, bringing deep technical leadership and architecture experience.
+- **Matched signals** — 15+ years of professional software development experience exceeding the 5+ years minimum; Extensive experience leading design and architecture of complex distributed systems; Proven track record of technical leadership, mentoring engineers, and cross-functional collaboration; Strong background in Core Java, REST APIs, event-driven messaging \(Kafka, Solace, IBM MQ\), and SQL databases; Experience across the full software development life cycle including delivery and production operations
+- **Gaps** — Primary domain expertise is in Enterprise Billing \(ORMB\) and FinTech/Banking rather than large-scale consumer digital media or device platforms like FireTV; Location is listed as Pune, India, whereas the job location specifies Bengaluru \(though Remote India or relocation could apply\); Familiarity with specific consumer hardware ecosystem software stacks is not explicitly highlighted
+- **Resume tweak** — Highlight scalable distributed backend services, high-throughput microservices, and general high-concurrency patterns alongside the specific mention of enterprise billing platforms to align better with a broad consumer tech product team like FireTV.
+- **Recommendation** — Strong candidate to interview for senior IC roles given deep systems architecture and leadership background, though hiring managers should evaluate adaptability from enterprise billing systems to consumer device ecosystems.
+
+<!-- matched-at: 2026-12-16T07:14:57.105784677Z -->
+
 ## Solutions Architect — 75/100
 
 mongodb · Bengaluru / Bengaluru, Karnataka, India

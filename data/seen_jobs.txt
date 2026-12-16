@@ -82,11 +82,13 @@ careers:amazon:10616794
 careers:amazon:10617966
 careers:amazon:10620799
 careers:amazon:10624826
+careers:amazon:10626056
 careers:amazon:10626978
 careers:amazon:10627158
 careers:amazon:10627517
 careers:amazon:10627524
 careers:amazon:10627599
+careers:amazon:10630588
 careers:amazon:3122817
 careers:amazon:3144528
 careers:amazon:3146219
@@ -270,6 +272,7 @@ greenhouse:coinbase:8054055
 greenhouse:coinbase:8167571
 greenhouse:coinbase:8265918
 greenhouse:coinbase:8325213
+greenhouse:databricks:7495457002
 greenhouse:databricks:7648669002
 greenhouse:databricks:7651345002
 greenhouse:databricks:7845320002
@@ -405,6 +408,7 @@ greenhouse:okta:7892783
 greenhouse:okta:7963271
 greenhouse:okta:8007078
 greenhouse:okta:8007091
+greenhouse:okta:8022950
 greenhouse:okta:8039085
 greenhouse:okta:8056218
 greenhouse:okta:8071508
