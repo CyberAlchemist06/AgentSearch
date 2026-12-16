@@ -26,8 +26,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -38,7 +40,7 @@ public final class Scout {
     private static final Path DIGEST = Path.of("data", "daily_matches.md");
     private static final Path ROLLING_DIGEST = Path.of("data", "last_24_hours_matches.md");
     private static final String DRY_RUN_BOARD = "cloudflare";
-    private static final int MAX_CONSECUTIVE_SCORING_FAILURES = 3;
+    private static final int MAX_CONSECUTIVE_UNAVAILABLE_COMPANIES = 3;
 
     private record Companies(List<String> greenhouse, List<String> lever, List<String> ashby,
                              List<String> careerSites) {
@@ -102,13 +104,16 @@ public final class Scout {
         var state = new StateStore(STATE);
         Set<String> seen = state.load();
         List<Match> scored = new ArrayList<>();
+        Set<String> deferredCompanies = new HashSet<>();
         IOException scoringFailure = null;
-        IOException lastServiceFailure = null;
-        int consecutiveServiceFailures = 0;
-        int deferred = 0;
+        int consecutiveUnavailableCompanies = 0;
         for (Posting posting : jobs.values()) {
             Job job = posting.job();
             if (seen.contains(job.id()) || !filter.matches(job)) {
+                continue;
+            }
+            String company = job.company().strip().toLowerCase(Locale.ROOT);
+            if (deferredCompanies.contains(company)) {
                 continue;
             }
             try {
@@ -123,13 +128,13 @@ public final class Scout {
             try {
                 scored.add(new Match(job, scorer.score(job)));
                 seen.add(job.id());
-                consecutiveServiceFailures = 0;
+                consecutiveUnavailableCompanies = 0;
             } catch (LlmScorer.ServiceUnavailableException error) {
-                deferred++;
-                lastServiceFailure = new IOException("Scoring unavailable for " + job.id() + ": " + error.getMessage(), error);
-                System.err.println(lastServiceFailure.getMessage());
-                if (++consecutiveServiceFailures >= MAX_CONSECUTIVE_SCORING_FAILURES) {
-                    scoringFailure = lastServiceFailure;
+                deferredCompanies.add(company);
+                System.err.printf("Deferring %s after %s on posting %s.%n",
+                        job.company(), error.getMessage(), job.id());
+                if (++consecutiveUnavailableCompanies >= MAX_CONSECUTIVE_UNAVAILABLE_COMPANIES) {
+                    scoringFailure = new IOException("Gemini server errors persisted for three companies", error);
                     break;
                 }
             } catch (IOException error) {
@@ -137,11 +142,8 @@ public final class Scout {
                 break;
             }
         }
-        if (deferred > 0) {
-            System.err.printf("Deferred %d new jobs for scoring on a later run.%n", deferred);
-            if (scoringFailure == null && scored.isEmpty()) {
-                scoringFailure = lastServiceFailure;
-            }
+        if (!deferredCompanies.isEmpty()) {
+            System.err.printf("Deferred scoring for %d companies until a later run.%n", deferredCompanies.size());
         }
         if (scoringFailure != null && scored.isEmpty()) {
             throw scoringFailure;
