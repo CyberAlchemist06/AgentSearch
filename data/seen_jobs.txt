@@ -3,11 +3,13 @@ ashby:harvey:4a82c276-1113-41f6-baf9-a5be27e5c78f
 ashby:harvey:8b16bcf7-9255-4859-8416-a7ff921032e6
 ashby:harvey:bd54cfd8-933d-46a8-9796-e249b82cef7f
 ashby:openai:28cd6fe2-4096-426b-8b08-52a66458e2c6
+ashby:snowflake:4458a3a8-1ccf-49a4-8887-cebd537151ec
 ashby:snowflake:96d20061-a887-44a4-87e7-1a033e68f2ff
 ashby:snowflake:9d29d7a3-e42b-4a47-adc7-896eb60ffbc7
 ashby:snowflake:a04d9a72-3a76-4446-9241-afc721db39c3
 ashby:snowflake:a7e02b19-d103-4ebe-9346-4f7be0b89949
 ashby:snowflake:dd74b9e7-ebed-4d23-94d0-1fbb4d90b180
+ashby:snowflake:ed2af114-3dd7-4f9d-8c26-24dd4b26a754
 careers:amazon:10400101
 careers:amazon:10418263
 careers:amazon:10429733
@@ -138,6 +140,7 @@ careers:google:72536355439026886
 careers:google:73001191159538374
 careers:google:73626538397835974
 careers:google:75542028313600710
+careers:google:78780838455452358
 careers:google:81112877921903302
 careers:google:81579039713567430
 careers:google:82537748623172294
@@ -218,6 +221,7 @@ careers:microsoft:1970393557115333
 careers:microsoft:1970393557130479
 careers:microsoft:1970393557132204
 careers:microsoft:1970393557138274
+careers:microsoft:1970393557139114
 careers:salesforce:JR327810
 careers:salesforce:JR353962
 careers:salesforce:JR356805
@@ -496,6 +500,7 @@ greenhouse:toast:7795649
 greenhouse:toast:8022867
 greenhouse:toast:8184675
 greenhouse:toast:8219877
+greenhouse:toast:8311988
 greenhouse:toast:8317320
 greenhouse:toast:8345739
 greenhouse:twilio:7966928
