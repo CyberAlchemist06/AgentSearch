@@ -38,6 +38,7 @@ public final class Scout {
     private static final Path DIGEST = Path.of("data", "daily_matches.md");
     private static final Path ROLLING_DIGEST = Path.of("data", "last_24_hours_matches.md");
     private static final String DRY_RUN_BOARD = "cloudflare";
+    private static final int MAX_CONSECUTIVE_SCORING_FAILURES = 3;
 
     private record Companies(List<String> greenhouse, List<String> lever, List<String> ashby,
                              List<String> careerSites) {
@@ -102,6 +103,9 @@ public final class Scout {
         Set<String> seen = state.load();
         List<Match> scored = new ArrayList<>();
         IOException scoringFailure = null;
+        IOException lastServiceFailure = null;
+        int consecutiveServiceFailures = 0;
+        int deferred = 0;
         for (Posting posting : jobs.values()) {
             Job job = posting.job();
             if (seen.contains(job.id()) || !filter.matches(job)) {
@@ -119,9 +123,24 @@ public final class Scout {
             try {
                 scored.add(new Match(job, scorer.score(job)));
                 seen.add(job.id());
+                consecutiveServiceFailures = 0;
+            } catch (LlmScorer.ServiceUnavailableException error) {
+                deferred++;
+                lastServiceFailure = new IOException("Scoring unavailable for " + job.id() + ": " + error.getMessage(), error);
+                System.err.println(lastServiceFailure.getMessage());
+                if (++consecutiveServiceFailures >= MAX_CONSECUTIVE_SCORING_FAILURES) {
+                    scoringFailure = lastServiceFailure;
+                    break;
+                }
             } catch (IOException error) {
-                scoringFailure = new IOException("Scoring stopped at " + job.id() + ": " + error.getMessage());
+                scoringFailure = new IOException("Scoring stopped at " + job.id() + ": " + error.getMessage(), error);
                 break;
+            }
+        }
+        if (deferred > 0) {
+            System.err.printf("Deferred %d new jobs for scoring on a later run.%n", deferred);
+            if (scoringFailure == null && scored.isEmpty()) {
+                scoringFailure = lastServiceFailure;
             }
         }
         if (scoringFailure != null && scored.isEmpty()) {

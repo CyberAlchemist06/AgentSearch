@@ -59,6 +59,12 @@ public final class LlmScorer {
     private final URI endpoint;
     private final String resume;
 
+    public static final class ServiceUnavailableException extends IOException {
+        private ServiceUnavailableException(int status) {
+            super("Gemini HTTP " + status);
+        }
+    }
+
     public LlmScorer(HttpClient client, ObjectMapper json, String apiKey, String model, String resume) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalArgumentException("Set GEMINI_API_KEY before running the scout.");
@@ -96,6 +102,9 @@ public final class LlmScorer {
                 return parseResponse(response.body());
             }
             if (attempt == MAX_ATTEMPTS || !isRetryable(status)) {
+                if (status >= 500 && isRetryable(status)) {
+                    throw new ServiceUnavailableException(status);
+                }
                 throw new IOException("Gemini HTTP " + status);
             }
             long delay = response.headers().firstValue("Retry-After")
