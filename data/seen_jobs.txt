@@ -45,6 +45,7 @@ careers:amazon:10568797
 careers:amazon:10570012
 careers:amazon:10571568
 careers:amazon:10572951
+careers:amazon:10574683
 careers:amazon:10575463
 careers:amazon:10575476
 careers:amazon:10580411
@@ -223,6 +224,7 @@ careers:microsoft:1970393557132204
 careers:microsoft:1970393557138274
 careers:microsoft:1970393557139114
 careers:salesforce:JR327810
+careers:salesforce:JR344881
 careers:salesforce:JR353962
 careers:salesforce:JR356805
 careers:salesforce:JR361157
@@ -251,6 +253,7 @@ careers:salesforce:JR372187
 careers:salesforce:JR372191
 careers:salesforce:JR372195
 careers:salesforce:JR372344
+careers:salesforce:JR372345-1
 greenhouse:airbnb:7525479
 greenhouse:anthropic:5424310008
 greenhouse:anthropic:5447368008
@@ -312,6 +315,7 @@ greenhouse:databricks:8972003002
 greenhouse:databricks:8972004002
 greenhouse:druva:7775798002
 greenhouse:druva:8192672002
+greenhouse:druva:8207141002
 greenhouse:druva:8814777002
 greenhouse:elastic:7447236
 greenhouse:elastic:7447246
@@ -500,6 +504,7 @@ greenhouse:toast:7795649
 greenhouse:toast:8022867
 greenhouse:toast:8184675
 greenhouse:toast:8219877
+greenhouse:toast:8230535
 greenhouse:toast:8311988
 greenhouse:toast:8317320
 greenhouse:toast:8345739
@@ -509,6 +514,7 @@ greenhouse:twilio:8007449
 greenhouse:twilio:8258593
 greenhouse:twilio:8258597
 greenhouse:twilio:8406767
+greenhouse:zscaler:4959956007
 greenhouse:zscaler:4989978007
 greenhouse:zscaler:5043560007
 greenhouse:zscaler:5174334007
