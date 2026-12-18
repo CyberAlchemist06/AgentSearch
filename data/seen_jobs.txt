@@ -84,6 +84,7 @@ careers:amazon:10616176
 careers:amazon:10616794
 careers:amazon:10617966
 careers:amazon:10620799
+careers:amazon:10621189
 careers:amazon:10624826
 careers:amazon:10626056
 careers:amazon:10626978
@@ -223,6 +224,7 @@ careers:microsoft:1970393557130479
 careers:microsoft:1970393557132204
 careers:microsoft:1970393557138274
 careers:microsoft:1970393557139114
+careers:microsoft:1970393557139576
 careers:salesforce:JR327810
 careers:salesforce:JR344881
 careers:salesforce:JR353962
@@ -316,6 +318,7 @@ greenhouse:databricks:8972004002
 greenhouse:druva:7775798002
 greenhouse:druva:8192672002
 greenhouse:druva:8207141002
+greenhouse:druva:8720275002
 greenhouse:druva:8814777002
 greenhouse:elastic:7447236
 greenhouse:elastic:7447246
@@ -562,6 +565,7 @@ greenhouse:zscaler:5298619007
 greenhouse:zscaler:5298643007
 greenhouse:zscaler:5306440007
 greenhouse:zscaler:5312770007
+greenhouse:zscaler:5318468007
 greenhouse:zscaler:5324364007
 lever:acceldata:18f8c832-7a0c-4ccb-a0bf-9af63fabd9a1
 lever:acceldata:2a53928c-625a-4ef8-b971-eba9670dedc9
