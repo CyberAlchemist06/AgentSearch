@@ -4,6 +4,7 @@ ashby:harvey:8b16bcf7-9255-4859-8416-a7ff921032e6
 ashby:harvey:bd54cfd8-933d-46a8-9796-e249b82cef7f
 ashby:openai:28cd6fe2-4096-426b-8b08-52a66458e2c6
 ashby:snowflake:4458a3a8-1ccf-49a4-8887-cebd537151ec
+ashby:snowflake:7297bab6-d578-437d-b8de-b3fd85a2f5a1
 ashby:snowflake:96d20061-a887-44a4-87e7-1a033e68f2ff
 ashby:snowflake:9d29d7a3-e42b-4a47-adc7-896eb60ffbc7
 ashby:snowflake:a04d9a72-3a76-4446-9241-afc721db39c3
@@ -111,6 +112,7 @@ careers:google:108820618186498758
 careers:google:109220521786122950
 careers:google:109469168985612998
 careers:google:112072232559092422
+careers:google:114142816031908550
 careers:google:114874935083442886
 careers:google:117632300866249414
 careers:google:117710134263587526
@@ -183,6 +185,7 @@ careers:microsoft:1970393557023138
 careers:microsoft:1970393557023800
 careers:microsoft:1970393557026326
 careers:microsoft:1970393557031023
+careers:microsoft:1970393557037550
 careers:microsoft:1970393557037663
 careers:microsoft:1970393557039184
 careers:microsoft:1970393557040426
@@ -191,6 +194,7 @@ careers:microsoft:1970393557041954
 careers:microsoft:1970393557044875
 careers:microsoft:1970393557045257
 careers:microsoft:1970393557045291
+careers:microsoft:1970393557047820
 careers:microsoft:1970393557050874
 careers:microsoft:1970393557051008
 careers:microsoft:1970393557052998
@@ -321,6 +325,7 @@ greenhouse:databricks:8972004002
 greenhouse:druva:7775798002
 greenhouse:druva:8192672002
 greenhouse:druva:8207141002
+greenhouse:druva:8564138002
 greenhouse:druva:8720275002
 greenhouse:druva:8814777002
 greenhouse:elastic:7447236
@@ -472,6 +477,8 @@ greenhouse:okta:8484344
 greenhouse:okta:8484346
 greenhouse:okta:8484371
 greenhouse:okta:8487643
+greenhouse:okta:8505863
+greenhouse:okta:8505865
 greenhouse:rubrik:7270376
 greenhouse:rubrik:7715043
 greenhouse:rubrik:8222564
