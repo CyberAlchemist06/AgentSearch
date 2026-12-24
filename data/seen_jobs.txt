@@ -251,6 +251,7 @@ careers:microsoft:1970393557138274
 careers:microsoft:1970393557139114
 careers:microsoft:1970393557139576
 careers:microsoft:1970393557139697
+careers:microsoft:1970393557140203
 careers:microsoft:1970393557157433
 careers:salesforce:JR327810
 careers:salesforce:JR344881
@@ -283,6 +284,7 @@ careers:salesforce:JR372191
 careers:salesforce:JR372195
 careers:salesforce:JR372344
 careers:salesforce:JR372345-1
+careers:salesforce:JR373781
 greenhouse:airbnb:7525479
 greenhouse:anthropic:5424310008
 greenhouse:anthropic:5447368008
@@ -433,6 +435,7 @@ greenhouse:netskope:8220879
 greenhouse:netskope:8222507
 greenhouse:netskope:8334578
 greenhouse:netskope:8468186
+greenhouse:netskope:8511324
 greenhouse:okta:6671260
 greenhouse:okta:7233212
 greenhouse:okta:7471202
@@ -601,6 +604,7 @@ greenhouse:zscaler:5290020007
 greenhouse:zscaler:5291922007
 greenhouse:zscaler:5291924007
 greenhouse:zscaler:5298619007
+greenhouse:zscaler:5298621007
 greenhouse:zscaler:5298643007
 greenhouse:zscaler:5306440007
 greenhouse:zscaler:5312770007
