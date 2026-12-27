@@ -96,6 +96,7 @@ careers:amazon:10627524
 careers:amazon:10627599
 careers:amazon:10628367
 careers:amazon:10630588
+careers:amazon:10632684
 careers:amazon:10635086
 careers:amazon:3122817
 careers:amazon:3144528
@@ -168,6 +169,7 @@ careers:google:93841433336652486
 careers:google:93875038234518214
 careers:google:94896832429073094
 careers:google:95274170002088646
+careers:microsoft:1970393556938146
 careers:microsoft:1970393556938665
 careers:microsoft:1970393556942273
 careers:microsoft:1970393556942275
@@ -248,6 +250,7 @@ careers:microsoft:1970393557130479
 careers:microsoft:1970393557130878
 careers:microsoft:1970393557132204
 careers:microsoft:1970393557132294
+careers:microsoft:1970393557133856
 careers:microsoft:1970393557135702
 careers:microsoft:1970393557138274
 careers:microsoft:1970393557139114
@@ -255,6 +258,7 @@ careers:microsoft:1970393557139576
 careers:microsoft:1970393557139697
 careers:microsoft:1970393557140203
 careers:microsoft:1970393557157433
+careers:microsoft:1970393557162210
 careers:salesforce:JR327810
 careers:salesforce:JR344881
 careers:salesforce:JR351729
@@ -264,6 +268,7 @@ careers:salesforce:JR361157
 careers:salesforce:JR362083
 careers:salesforce:JR362399
 careers:salesforce:JR368314
+careers:salesforce:JR368748
 careers:salesforce:JR369235
 careers:salesforce:JR369342
 careers:salesforce:JR369586

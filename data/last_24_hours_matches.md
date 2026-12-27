@@ -1,15 +1,15 @@
 # Job matches from the last 24 hours
 
-## Senior Software Engineer, Full Stack — 82/100
+## Senior Solutions Architect - Integrations — 89/100
 
-google · Hyderabad, Telangana, India
+amazon · Hyderabad, Telangana, IND / India
 
-[Apply](<https://www.google.com/about/careers/applications/jobs/results/90433703204790982>)
+[Apply](<https://www.amazon.jobs/en/jobs/10632684/senior-solutions-architect-integrations>)
 
-- **Seniority fit** — Strong seniority fit as a Principal and Lead engineer with over 15 years of backend and distributed systems experience, exceeding the minimum qualifications.
-- **Matched signals** — 15+ years of software engineering and enterprise architecture experience; Extensive core Java and J2EE development expertise; Strong background in distributed systems, asynchronous messaging, and event-driven architectures \(Kafka, Solace, IBM MQ, Kubernetes\); Demonstrated technical leadership, architecture ownership, and cross-team execution; Experience based in India \(Pune\)
-- **Gaps** — Primary domain is heavily focused on Oracle Revenue Management and Billing \(ORMB\) rather than consumer internet or large-scale data platforms; Limited front-end framework depth \(JavaScript/HTML/XML mentioned, but lacks modern framework signals like React/TypeScript required for full stack roles\); Lack of explicit mention of Google-scale cloud infrastructure frameworks beyond standard Kubernetes and enterprise messaging
-- **Resume tweak** — Highlight full stack architecture components more explicitly, balancing the heavy enterprise Oracle billing focus with versatile distributed system patterns, API design, and cross-functional team leadership.
-- **Recommendation** — Proceed with application. The candidate brings exceptional seniority and core Java/distributed systems capabilities that align well with senior engineering expectations, provided they can adapt from enterprise billing platforms to consumer/data platform infrastructure.
+- **Seniority fit** — The candidate has 15+ years of experience as a Principal Engineer and Consultant, aligning very well with the senior IC scope requested by the job description.
+- **Matched signals** — 15+ years of total IT development and enterprise architecture experience exceeding the 10+ year requirement; Extensive background in enterprise Java, REST API design, and distributed systems; Experience with event-driven messaging architectures using Apache Kafka, IBM MQ, and Solace; Familiarity with AI-assisted engineering and workflows; Located in Pune, India, matching the regional requirement
+- **Gaps** — Primary cloud infrastructure expertise is focused on on-premise and Oracle/enterprise stacks rather than hands-on AWS production architecture \(though general distributed systems experience transfers\); Direct client-facing Solutions Architect roles overlap with consulting experience, but specific AWS Bedrock or AWS Lambda production delivery is not explicitly highlighted
+- **Resume tweak** — Highlight hands-on cloud exposure, specific REST API integration scale metrics, and customer-facing architectural advisory achievements more prominently.
+- **Recommendation** — Strong candidate. Proceed to technical and architectural screening, focusing on API design methodology and integration scaling strategies.
 
-<!-- matched-at: 2026-12-25T09:22:59.919037658Z -->
+<!-- matched-at: 2026-12-27T09:16:42.922296406Z -->
